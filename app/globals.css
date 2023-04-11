@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+header { background: #1f3a5f; color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
+header a { color: #fff; text-decoration: none; }
+header .brand { font-weight: 700; margin-right: auto; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 14px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.price { font-weight: 600; color: #1f3a5f; }
+.muted { color: #777; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+button { background: #1f3a5f; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+button.secondary { background: #ddd; color: #222; }
+input, select { padding: 7px; border: 1px solid #ccc; border-radius: 4px; }
+.totals { margin-top: 16px; max-width: 320px; margin-left: auto; }
+.totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+.totals .grand { font-weight: 700; border-top: 1px solid #ccc; margin-top: 4px; padding-top: 8px; }
+.alert { padding: 10px; border-radius: 4px; margin: 12px 0; }
+.alert.ok { background: #e3f4e1; }
+.alert.err { background: #fbe3e3; }
+form.row { display: flex; gap: 8px; margin-bottom: 16px; }

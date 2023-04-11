@@ -1,0 +1,73 @@
+import { notFound } from 'next/navigation'
+import prisma from '@/lib/db'
+import { formatTL } from '@/utils/money'
+import { formatDate } from '@/helpers/date_helpers'
+
+export const dynamic = 'force-dynamic'
+
+export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const order = await prisma.order.findUnique({
+    where: { id: Number(id) },
+    include: { items: { include: { product: true } }, customer: true },
+  })
+  if (!order) notFound()
+
+  const subtotal = order.items.reduce((s, it) => s + it.unitPrice * it.quantity, 0)
+  const kdv = Math.floor(subtotal * 0.2 * 100) / 100
+  let indirim = 0
+  if (subtotal > 1000) {
+    indirim = Math.floor((subtotal + kdv) * 0.1 * 100) / 100
+  }
+  const genelToplam = Math.floor((subtotal + kdv - indirim) * 100) / 100
+
+  return (
+    <div>
+      <h1>Sipariş #{order.id}</h1>
+      <p className="muted">
+        {formatDate(order.createdAt)} · {order.customer.full_name || order.customer.email} ·{' '}
+        {order.status}
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>Adet</th>
+            <th>Birim</th>
+            <th>Tutar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {order.items.map((it) => (
+            <tr key={it.id}>
+              <td>{it.product.name}</td>
+              <td>{it.quantity}</td>
+              <td>{formatTL(it.unitPrice)}</td>
+              <td>{formatTL(it.unitPrice * it.quantity)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="totals card">
+        <div>
+          <span>Ara toplam</span>
+          <span>{formatTL(subtotal)}</span>
+        </div>
+        <div>
+          <span>KDV</span>
+          <span>{formatTL(kdv)}</span>
+        </div>
+        {indirim > 0 && (
+          <div>
+            <span>İndirim</span>
+            <span>-{formatTL(indirim)}</span>
+          </div>
+        )}
+        <div className="grand">
+          <span>Genel toplam</span>
+          <span>{formatTL(genelToplam)}</span>
+        </div>
+      </div>
+    </div>
+  )
+}
