@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import prisma from '@/lib/db'
 import { formatTL } from '@/utils/money'
+import { order_status_label } from '@/utils/order_utils'
 import { formatDate } from '@/helpers/date_helpers'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +27,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       <h1>Sipariş #{order.id}</h1>
       <p className="muted">
         {formatDate(order.createdAt)} · {order.customer.full_name || order.customer.email} ·{' '}
-        {order.status}
+        {order_status_label(order.status)}
       </p>
       <table>
         <thead>

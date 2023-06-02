@@ -14,7 +14,7 @@ export type OrderTotals = {
   total: number
 }
 
-export function calculateOrderTotal(lines: OrderLine[]): OrderTotals {
+export function computeOrderTotals(lines: OrderLine[]): OrderTotals {
   let subtotal = 0
   lines.forEach((l) => {
     subtotal += l.price * l.quantity
@@ -34,5 +34,18 @@ export function calculateOrderTotal(lines: OrderLine[]): OrderTotals {
     tax: round2(tax),
     discount: round2(discount),
     total: round2(total),
+  }
+}
+
+export function order_status_label(status: string) {
+  switch (status) {
+    case 'PENDING':
+      return 'Hazırlanıyor'
+    case 'SHIPPED':
+      return 'Kargoda'
+    case 'CANCELLED':
+      return 'İptal edildi'
+    default:
+      return status
   }
 }

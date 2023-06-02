@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { cookies } from 'next/headers'
 import prisma from '@/lib/db'
 import { formatTL } from '@/utils/money'
+import { order_status_label } from '@/utils/order_utils'
 import { formatDate } from '@/helpers/date_helpers'
 import { CUSTOMER_COOKIE, DEFAULT_CUSTOMER_ID } from '@/lib/config'
 
@@ -40,7 +41,7 @@ export default async function OrdersPage() {
                 </td>
                 <td>{formatDate(o.createdAt)}</td>
                 <td>{o.items.length}</td>
-                <td>{o.status}</td>
+                <td>{order_status_label(o.status)}</td>
                 <td>{formatTL(o.total)}</td>
               </tr>
             ))}
